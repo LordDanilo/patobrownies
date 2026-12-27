@@ -1,0 +1,140 @@
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s;
+  border-bottom: 1px solid transparent;
+}
+.navbar--solid {
+  background: rgba(13, 10, 28, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--nav-h);
+}
+
+.navbar__brand {
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar__links {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+}
+.navbar__links a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s, background-color 0.2s;
+}
+.navbar__links a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.navbar__cta {
+  display: none;
+  white-space: nowrap;
+  min-height: 42px;
+  padding: 8px 18px;
+}
+
+.navbar__toggle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+/* Menú móvil */
+.mobile-menu {
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  z-index: 49;
+  background: rgba(13, 10, 28, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow-y: auto;
+  animation: menu-in 0.25s ease;
+}
+.mobile-menu[hidden] {
+  display: none;
+}
+.mobile-menu ul {
+  list-style: none;
+  margin: 0;
+  padding-block: 16px 32px;
+}
+.mobile-menu a:not(.btn) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mobile-menu a:not(.btn) svg {
+  color: var(--subtle);
+}
+.mobile-menu__cta {
+  margin-top: 28px;
+}
+.mobile-menu__cta .btn {
+  width: 100%;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (min-width: 560px) {
+  .navbar__cta {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo__text {
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 1140px) {
+  .navbar__links {
+    display: flex;
+  }
+  .navbar__toggle,
+  .mobile-menu {
+    display: none;
+  }
+}

@@ -1,0 +1,118 @@
+.footer {
+  position: relative;
+  padding-top: clamp(40px, 6vw, 60px);
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--gradient);
+  opacity: 0.7;
+}
+
+.footer__inner {
+  display: grid;
+  gap: 36px;
+}
+
+.footer__brand p {
+  margin-top: 16px;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.footer__socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.footer__socials a:hover {
+  color: var(--text);
+  border-color: var(--pink);
+  transform: translateY(-2px);
+}
+
+.footer__col h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 12px;
+}
+.footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer__col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer__col a:hover {
+  color: var(--text);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 32px;
+  padding-block: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--subtle);
+}
+
+@media (min-width: 640px) {
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .footer__inner {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .footer__brand {
+    grid-column: auto;
+  }
+}
+
+.footer__brand {
+  position: relative;
+}
+.footer__sticker {
+  float: right;
+  width: clamp(96px, 22vw, 140px);
+  height: auto;
+  margin: -24px 0 8px 12px;
+  rotate: 8deg;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+}

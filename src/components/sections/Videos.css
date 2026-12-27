@@ -1,0 +1,93 @@
+.videos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.video-card {
+  width: min(100%, 310px);
+}
+.video-card__frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 24px 60px -30px rgba(255, 92, 200, 0.7);
+}
+.video-card__frame iframe,
+.video-card__frame button,
+.video-card__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  object-fit: cover;
+}
+.video-card__frame button {
+  background: none;
+  cursor: pointer;
+}
+.video-card__frame button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 10, 28, 0.15), rgba(13, 10, 28, 0.6));
+}
+.video-card__play {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 72px;
+  height: 72px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--gradient);
+  transition: scale 0.2s ease;
+}
+.video-card__play::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 5px;
+  width: 22px;
+  height: 26px;
+  margin: auto;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.video-card__frame button:hover .video-card__play {
+  scale: 1.1;
+}
+.video-card__time {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(13, 10, 28, 0.85);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.video-card h3 {
+  font-size: 1.2rem;
+}
+.video-card p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.video-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--cyan);
+  font-weight: 600;
+}

@@ -1,0 +1,59 @@
+.facts {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 clamp(28px, 4vw, 44px);
+}
+
+.fact {
+  position: relative;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  overflow: hidden;
+}
+.fact::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--gradient);
+  opacity: 0.8;
+}
+.fact dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.fact dt svg {
+  color: var(--pink);
+}
+.fact dd {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.fact dd span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.fact dd a {
+  font-size: 0.92rem;
+  color: var(--cyan);
+}
+
+@media (min-width: 760px) {
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

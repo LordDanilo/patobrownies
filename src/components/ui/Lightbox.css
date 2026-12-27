@@ -1,0 +1,68 @@
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  touch-action: pan-y pinch-zoom;
+}
+.lightbox::backdrop {
+  background: rgba(7, 5, 16, 0.94);
+}
+.lightbox img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: min(100vw - 24px, 1400px);
+  max-height: calc(100dvh - 130px);
+  border-radius: var(--radius-sm);
+  user-select: none;
+}
+.lightbox__count {
+  position: absolute;
+  inset: auto 0 22px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  pointer-events: none;
+}
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(13, 10, 28, 0.8);
+  cursor: pointer;
+}
+.lightbox__btn:hover {
+  background: var(--violet);
+}
+.lightbox__btn--close {
+  top: 10px;
+  right: 12px;
+}
+.lightbox__btn--prev {
+  bottom: 10px;
+  left: 12px;
+}
+.lightbox__btn--prev svg {
+  rotate: 180deg;
+}
+.lightbox__btn--next {
+  bottom: 10px;
+  right: 12px;
+}
+@media (min-width: 960px) {
+  .lightbox__btn--prev,
+  .lightbox__btn--next {
+    bottom: 50%;
+    translate: 0 50%;
+  }
+}
