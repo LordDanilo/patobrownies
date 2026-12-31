@@ -15,11 +15,11 @@ export const announcements: Announcement[] = [
     title: 'Tri-NeOS Gathering',
     description:
       'Charlas sorpresa, networking con reto de sellos y premio especial, chocolatada y el sorteo de un canastón. Entrada gratuita, no necesitas laptop. De 14:00 a 18:00 en Cochabamba.',
-    date: 'Sábado 9 de enero de 2027',
+    date: 'Sábado 16 de enero de 2027',
     category: 'Meetup',
     status: 'inscripciones-abiertas',
     image: '/images/tri-neos-768.webp',
-    imageAlt: 'Banner de Tri-NeOS Gathering, sábado 9 de enero',
+    imageAlt: 'Banner de Tri-NeOS Gathering, sábado 16 de enero',
     link: { url: 'https://forms.gle/Qi8PWzabFpqPw5ZE6', label: 'Registrarme gratis' },
   },
   {
